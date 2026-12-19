@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Knowledge Learning{% endblock %}
+
+{% block body %}
+    <section class="card narrow">
+        <h1>Créer un compte</h1>
+
+        {{ form_start(registrationForm) }}
+            {{ form_row(registrationForm.firstName) }}
+            {{ form_row(registrationForm.lastName) }}
+            {{ form_row(registrationForm.email) }}
+            {{ form_errors(registrationForm.plainPassword) }}
+            {{ form_row(registrationForm.plainPassword.first) }}
+            {{ form_row(registrationForm.plainPassword.second) }}
+
+            <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="muted">Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+    </section>
+{% endblock %}

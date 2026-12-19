@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Knowledge Learning{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Apprenez à votre rythme, de chez vous</h1>
+        <p>Les formations Knowledge, désormais en ligne : achetez un cursus complet ou une seule leçon, validez vos leçons et obtenez votre certification Knowledge Learning.</p>
+    </section>
+
+    <section class="grid">
+        {% for theme in themes %}
+            <article class="card">
+                <h2>{{ theme.name }}</h2>
+                <ul class="plain-list">
+                    {% for cursus in theme.cursuses %}
+                        <li>
+                            {{ cursus.title }}
+                            <span class="price">{{ cursus.priceInEuros|number_format(2, ',', ' ') }} €</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </article>
+        {% else %}
+            <p>Aucune formation pour le moment.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

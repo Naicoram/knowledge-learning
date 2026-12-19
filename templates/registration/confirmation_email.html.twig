@@ -1,0 +1,17 @@
+<div style="font-family: 'Comic Sans MS', 'Comic Sans', cursive; color: #384050; background: #f1f8fc; padding: 24px;">
+    <h1 style="color: #00497c;">Bonjour {{ user.firstName }} !</h1>
+
+    <p>Merci pour votre inscription sur <strong>Knowledge Learning</strong>.</p>
+    <p>Pour activer votre compte, cliquez sur le bouton ci-dessous :</p>
+
+    <p>
+        <a href="{{ signedUrl|raw }}"
+           style="display: inline-block; background: #0074c7; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none;">
+            Activer mon compte
+        </a>
+    </p>
+
+    <p>Ce lien expirera dans {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.</p>
+
+    <p>À bientôt,<br>L’équipe Knowledge Learning</p>
+</div>
