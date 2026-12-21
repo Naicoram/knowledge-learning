@@ -1,0 +1,13 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-md-3"><div class="card p-3 mb-3"><h2>{{ userCount }}</h2><p>Utilisateurs</p></div></div>
+        <div class="col-md-3"><div class="card p-3 mb-3"><h2>{{ paidPurchaseCount }}</h2><p>Achats payés</p></div></div>
+        <div class="col-md-3"><div class="card p-3 mb-3"><h2>{{ revenue|number_format(2, ',', ' ') }} €</h2><p>Chiffre d’affaires (test)</p></div></div>
+        <div class="col-md-3"><div class="card p-3 mb-3"><h2>{{ certificationCount }}</h2><p>Certifications délivrées</p></div></div>
+    </div>
+    <p>Utilisez le menu de gauche pour gérer les contenus, les comptes utilisateurs et les achats.</p>
+{% endblock %}
