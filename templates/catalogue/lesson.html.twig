@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ lesson.title }} - Knowledge Learning{% endblock %}
+
+{% block body %}
+    <p class="breadcrumb">
+        <a href="{{ path('app_home') }}">Formations</a> ›
+        <a href="{{ path('app_theme_show', {id: lesson.cursus.theme.id}) }}">{{ lesson.cursus.theme.name }}</a> ›
+        <a href="{{ path('app_cursus_show', {id: lesson.cursus.id}) }}">{{ lesson.cursus.title }}</a> ›
+        {{ lesson.title }}
+    </p>
+
+    <article class="card">
+        <h1>{{ lesson.title }}</h1>
+
+        <div class="video">
+            {% if lesson.videoUrl %}
+                <iframe src="{{ lesson.videoUrl }}" title="Vidéo de la leçon" allowfullscreen></iframe>
+            {% else %}
+                <div class="video-placeholder">▶ Vidéo de la leçon</div>
+            {% endif %}
+        </div>
+
+        <div class="lesson-content">
+            {{ lesson.content|nl2br }}
+        </div>
+
+        <div class="lesson-footer">
+            {% if isValidated %}
+                <p class="badge badge-success">✔ Vous avez validé cette leçon</p>
+            {% else %}
+                <form method="post" action="{{ path('app_lesson_validate', {id: lesson.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('validate-lesson-' ~ lesson.id) }}">
+                    <button type="submit" class="btn btn-success">Valider la leçon</button>
+                </form>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

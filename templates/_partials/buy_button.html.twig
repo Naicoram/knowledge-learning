@@ -1,0 +1,14 @@
+{#
+    Buy button for a cursus or a lesson.
+    Parameters: route (purchase route), id (item id), token_id (CSRF token id), label (button text)
+#}
+{% if not app.user %}
+    <a href="{{ path('app_login') }}" class="btn btn-outline">Se connecter pour acheter</a>
+{% elseif not app.user.isVerified %}
+    <button type="button" class="btn btn-primary" disabled title="Activez votre compte pour acheter">{{ label }}</button>
+{% else %}
+    <form method="post" action="{{ path(route, {id: id}) }}" class="inline-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+        <button type="submit" class="btn btn-primary">{{ label }}</button>
+    </form>
+{% endif %}

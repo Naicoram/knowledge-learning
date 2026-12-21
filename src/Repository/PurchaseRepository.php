@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Cursus;
 use App\Entity\Lesson;
 use App\Entity\Purchase;
 use App\Entity\User;
@@ -35,6 +36,25 @@ class PurchaseRepository extends ServiceEntityRepository
             ->setParameter('paid', Purchase::STATUS_PAID)
             ->setParameter('lesson', $lesson)
             ->setParameter('cursus', $lesson->getCursus())
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $count > 0;
+    }
+
+    /**
+     * Tells whether the user has paid for this whole cursus.
+     */
+    public function ownsCursus(User $user, Cursus $cursus): bool
+    {
+        $count = $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where('p.user = :user')
+            ->andWhere('p.status = :paid')
+            ->andWhere('p.cursus = :cursus')
+            ->setParameter('user', $user)
+            ->setParameter('paid', Purchase::STATUS_PAID)
+            ->setParameter('cursus', $cursus)
             ->getQuery()
             ->getSingleScalarResult();
 

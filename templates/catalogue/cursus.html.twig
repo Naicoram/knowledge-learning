@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ cursus.title }} - Knowledge Learning{% endblock %}
+
+{% block body %}
+    <p class="breadcrumb">
+        <a href="{{ path('app_home') }}">Formations</a> ›
+        <a href="{{ path('app_theme_show', {id: cursus.theme.id}) }}">{{ cursus.theme.name }}</a> ›
+        {{ cursus.title }}
+    </p>
+
+    <section class="card">
+        <h1>{{ cursus.title }}</h1>
+        {% if cursus.description %}<p>{{ cursus.description }}</p>{% endif %}
+
+        {% if cursusValidated %}
+            <p class="badge badge-success">✔ Cursus validé</p>
+        {% endif %}
+
+        {% if ownsCursus %}
+            <p class="badge">Vous avez accès à tout ce cursus.</p>
+        {% else %}
+            <div class="buy-box">
+                <span class="price big">{{ cursus.priceInEuros|number_format(2, ',', ' ') }} €</span>
+                {% include '_partials/buy_button.html.twig' with {
+                    route: 'app_purchase_cursus',
+                    id: cursus.id,
+                    token_id: 'buy-cursus-' ~ cursus.id,
+                    label: 'Acheter le cursus complet'
+                } %}
+            </div>
+        {% endif %}
+    </section>
+
+    <h2>Leçons</h2>
+    <section class="lesson-list">
+        {% for lesson in cursus.lessons %}
+            <article class="card lesson-row">
+                <div>
+                    <h3>{{ lesson.title }}</h3>
+                    {% if validatedLessons[lesson.id] ?? false %}
+                        <span class="badge badge-success">✔ Leçon validée</span>
+                    {% endif %}
+                </div>
+                <div class="lesson-actions">
+                    {% if is_granted('LESSON_VIEW', lesson) %}
+                        <a href="{{ path('app_lesson_show', {id: lesson.id}) }}" class="btn btn-primary">Voir la leçon</a>
+                    {% else %}
+                        <span class="price">{{ lesson.priceInEuros|number_format(2, ',', ' ') }} €</span>
+                        {% include '_partials/buy_button.html.twig' with {
+                            route: 'app_purchase_lesson',
+                            id: lesson.id,
+                            token_id: 'buy-lesson-' ~ lesson.id,
+                            label: 'Acheter la leçon'
+                        } %}
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

@@ -81,3 +81,29 @@ form ul { color: var(--kl-red); padding-left: 0; margin: 4px 0; }
 .alert-success { border-left-color: var(--kl-green); }
 .alert-danger, .alert-error { border-left-color: var(--kl-red); }
 .banner-warning { background: var(--kl-red); color: var(--kl-white); text-align: center; padding: 8px 12px; }
+
+/* Catalogue */
+.breadcrumb { font-size: .9rem; color: #6b7385; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--kl-bg); color: var(--kl-dark); font-size: .9rem; margin: 4px 0; }
+.badge-success { background: var(--kl-green); color: var(--kl-white); }
+.buy-box { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.price.big { font-size: 1.5rem; }
+.inline-form { display: inline; margin: 0; }
+.lesson-list { display: flex; flex-direction: column; gap: 12px; }
+.lesson-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lesson-row h3 { margin: 0 0 4px; }
+.lesson-actions { display: flex; align-items: center; gap: 12px; }
+.video { margin: 16px 0; }
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--kl-radius); }
+.video-placeholder { aspect-ratio: 16 / 9; background: var(--kl-dark); color: var(--kl-white); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; border-radius: var(--kl-radius); }
+.lesson-content { margin: 16px 0; }
+.lesson-footer { border-top: 1px dashed #d6e4ee; padding-top: 16px; }
+
+/* Tables */
+.table { width: 100%; border-collapse: collapse; background: var(--kl-white); border-radius: var(--kl-radius); overflow: hidden; }
+.table th, .table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e3edf4; }
+.table th { background: var(--kl-dark); color: var(--kl-white); }
+
+/* Certificates */
+.certificate { text-align: center; border: 3px solid var(--kl-primary); }
+.certificate-theme { font-size: 1.4rem; font-weight: bold; color: var(--kl-primary); }

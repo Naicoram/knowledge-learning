@@ -11,11 +11,11 @@
     <section class="grid">
         {% for theme in themes %}
             <article class="card">
-                <h2>{{ theme.name }}</h2>
+                <h2><a href="{{ path('app_theme_show', {id: theme.id}) }}">{{ theme.name }}</a></h2>
                 <ul class="plain-list">
                     {% for cursus in theme.cursuses %}
                         <li>
-                            {{ cursus.title }}
+                            <a href="{{ path('app_cursus_show', {id: cursus.id}) }}">{{ cursus.title }}</a>
                             <span class="price">{{ cursus.priceInEuros|number_format(2, ',', ' ') }} €</span>
                         </li>
                     {% endfor %}

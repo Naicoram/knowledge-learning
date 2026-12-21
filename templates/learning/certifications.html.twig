@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes certifications - Knowledge Learning{% endblock %}
+
+{% block body %}
+    <h1>Mes certifications</h1>
+
+    {% if certifications is empty %}
+        <p>Vous n’avez pas encore de certification. Validez toutes les leçons d’un thème pour obtenir la certification Knowledge Learning correspondante.</p>
+    {% else %}
+        <section class="grid">
+            {% for certification in certifications %}
+                <article class="card certificate">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="" height="60">
+                    <h2>Certification Knowledge Learning</h2>
+                    <p class="certificate-theme">{{ certification.theme.name }}</p>
+                    <p>Délivrée à <strong>{{ certification.user.fullName }}</strong></p>
+                    <p class="muted">le {{ certification.obtainedAt|date('d/m/Y') }}</p>
+                </article>
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endblock %}

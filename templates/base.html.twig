@@ -24,6 +24,8 @@
                         {% if is_granted('ROLE_ADMIN') %}
                             <a href="/admin">Back-office</a>
                         {% endif %}
+                        <a href="{{ path('app_my_purchases') }}">Mes achats</a>
+                        <a href="{{ path('app_my_certifications') }}">Mes certifications</a>
                         <span class="nav-user">{{ app.user.firstName }}</span>
                         <a href="{{ path('app_logout') }}" class="btn btn-outline">Déconnexion</a>
                     {% else %}
